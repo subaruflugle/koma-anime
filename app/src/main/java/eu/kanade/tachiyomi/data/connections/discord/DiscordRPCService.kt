@@ -323,35 +323,11 @@ class DiscordRPCService : Service() {
             // KMK <--
         ) {
             val customMessage = connectionsPreferences.discordCustomMessage().get()
-            val showButtons = connectionsPreferences.discordShowButtons().get()
-            val showDownloadButton = connectionsPreferences.discordShowDownloadButton().get()
-            val showDiscordButton = connectionsPreferences.discordShowDiscordButton().get()
 
             val name = title ?: appName
             val details = customMessage.takeIf { it.isNotBlank() }
                 ?: title
                 ?: context.getString(discordScreen.details)
-
-            // Build buttons only if needed
-            val buttonLabels = mutableListOf<String>().apply {
-                if (showButtons) {
-                    if (showDownloadButton) add(context.getString(DOWNLOAD_BUTTON_LABEL_RES, appName))
-                    if (showDiscordButton) add(DISCORD_BUTTON_LABEL)
-                }
-            }
-
-            val buttonUrls = mutableListOf<String>().apply {
-                if (showButtons) {
-                    if (showDownloadButton) add(DOWNLOAD_BUTTON_URL)
-                    if (showDiscordButton) add(DISCORD_BUTTON_URL)
-                }
-            }
-
-            val metadata = if (buttonLabels.isNotEmpty()) {
-                Activity.Metadata(buttonUrls = buttonUrls)
-            } else {
-                null
-            }
 
             rpc?.updateRPC(
                 activity = Activity(
@@ -370,8 +346,6 @@ class DiscordRPCService : Service() {
                         ),
                         smallText = context.getString(R.string.discord_app_description_anime),
                     ),
-                    buttons = buttonLabels.takeIf { it.isNotEmpty() },
-                    metadata = metadata,
                 ),
                 since = sinceTime,
             )

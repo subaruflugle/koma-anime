@@ -19,11 +19,6 @@ const val RICH_PRESENCE_TAG = "discord_rpc"
 // Constant for application id
 internal const val RICH_PRESENCE_APPLICATION_ID = "1424627741256585271"
 
-val DOWNLOAD_BUTTON_LABEL_RES = R.string.discord_download_button_anime
-const val DOWNLOAD_BUTTON_URL = "https://anikku-app.github.io/download/"
-const val DISCORD_BUTTON_LABEL = "Discord"
-const val DISCORD_BUTTON_URL = "https://discord.gg/85jB7V5AJR"
-
 @Serializable
 data class Activity(
     @SerialName("application_id")
@@ -187,7 +182,7 @@ enum class DiscordScreen(
     @StringRes val details: Int,
     val imageUrl: String,
 ) {
-    APP(R.string.app_name, R.string.discord_status_using, ANIKKU_IMAGE),
+    APP(R.string.app_name, R.string.discord_status_using, APP_IMAGE),
     LIBRARY(R.string.label_library, R.string.discord_status_browsing, LIBRARY_IMAGE_URL),
     UPDATES(R.string.label_recent_updates, R.string.discord_status_scrolling, UPDATES_IMAGE_URL),
     HISTORY(R.string.label_recent_manga, R.string.discord_status_scrolling, HISTORY_IMAGE_URL),
@@ -198,10 +193,10 @@ enum class DiscordScreen(
 }
 
 // Constants for standard Rich Presence image urls
-private const val ANIKKU_IMAGE_URL = "emojis/1365215966178312265.webp?quality=lossless"
-private const val ANIKKU_PREVIEW_IMAGE_URL = "emojis/1365215966178312265.webp?quality=lossless"
+private const val APP_IMAGE_URL = "emojis/1365215966178312265.webp?quality=lossless"
+private const val APP_PREVIEW_IMAGE_URL = "emojis/1365215966178312265.webp?quality=lossless"
 
-private val ANIKKU_IMAGE = if (isPreviewBuildType) ANIKKU_PREVIEW_IMAGE_URL else ANIKKU_IMAGE_URL
+private val APP_IMAGE = if (isPreviewBuildType) APP_PREVIEW_IMAGE_URL else APP_IMAGE_URL
 private const val LIBRARY_IMAGE_URL = "emojis/1365262809050644591.webp?quality=lossless"
 private const val UPDATES_IMAGE_URL = "emojis/1365261957883625492.webp?quality=lossless"
 private const val HISTORY_IMAGE_URL = "emojis/1365262076787949598.webp?quality=lossless"

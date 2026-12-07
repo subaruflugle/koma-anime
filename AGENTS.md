@@ -1,6 +1,6 @@
-# Anikku – AI Agent Guide
+# Anime Koma – AI Agent Guide
 
-Anikku is an Android anime/movie watcher (min SDK 26, target SDK 36, JVM 17 / Kotlin). Stack: Jetpack Compose + Material3, Voyager navigation, SQLDelight, Injekt DI. `applicationId`: `app.anikku`.
+Anime Koma is an Android anime/movie watcher (min SDK 26, target SDK 36, JVM 17 / Kotlin). Stack: Jetpack Compose + Material3, Voyager navigation, SQLDelight, Injekt DI. `applicationId`: `anime.koma.dev`.
 
 ---
 
@@ -21,14 +21,14 @@ Before `git push`: confirm current branch is not `master`/`main` (`git branch --
 
 | String kind | Module | Resource class | Base folder |
 |-------------|--------|----------------|-------------|
-| Anikku-only | `i18n-ank/` | **`AMR`** | `i18n-ank/src/commonMain/moko-resources/base/` |
+| Anime Koma-only | `i18n-ank/` | **`AMR`** | `i18n-ank/src/commonMain/moko-resources/base/` |
 | Mihon-only (frozen upstream) | `i18n/` | **`MR`** | `i18n/src/commonMain/moko-resources/base/` |
 | TachiyomiSY-only (frozen upstream) | `i18n-sy/` | **`SYMR`** | `i18n-sy/src/commonMain/moko-resources/base/` |
 | Aniyomi-only (frozen upstream) | `i18n-aniyomi/` | **`AYMR`** | `i18n-aniyomi/src/commonMain/moko-resources/base/` |
 | Komikku-only (frozen upstream) | `i18n-kmk/` | **`KMR`** | `i18n-kmk/src/commonMain/moko-resources/base/` |
 | Animiru-only (frozen upstream) | `i18n-animiru/` | **`AMMR`** | `i18n-animiru/src/commonMain/moko-resources/base/` |
 
-**Rules:** Never add Anikku strings to `i18n/`, `i18n-sy/`, or other non-`i18n-ank/` modules. Never edit non-`base` locale files (Weblate owns translations). Inside `// ANK` blocks → use `AMR` + `i18n-ank`. **Self-check:** `git diff` must not add `<string>` or `<plurals>` under non-`base` locales in any `i18n*/src/`.
+**Rules:** Never add Anime Koma strings to `i18n/`, `i18n-sy/`, or other non-`i18n-ank/` modules. Never edit non-`base` locale files (Weblate owns translations). Inside `// ANK` blocks → use `AMR` + `i18n-ank`. **Self-check:** `git diff` must not add `<string>` or `<plurals>` under non-`base` locales in any `i18n*/src/`.
 
 ### Build verification (run in order, after every Kotlin/XML edit)
 
@@ -56,7 +56,7 @@ Never skip `spotlessCheck`. If it fails, run `spotlessApply` and retry.
 | `presentation-core/` | Shared Compose components |
 | `presentation-widget/` | Home-screen Glance widget |
 | `i18n/` | Mihon strings → `MR` (frozen upstream) |
-| `i18n-ank/` | Anikku strings → `AMR` |
+| `i18n-ank/` | Anime Koma strings → `AMR` |
 | `i18n-aniyomi/` | Aniyomi strings → `AYMR` (frozen upstream) |
 | `i18n-kmk/` | Komikku strings → `KMR` (frozen upstream) |
 | `i18n-sy/` | TachiyomiSY strings → `SYMR` (frozen upstream) |
@@ -90,14 +90,14 @@ Version catalogs: `gradle/libs.versions.toml`, `kotlinx.versions.toml`, `android
 
 ---
 
-## Anikku-specific
+## Anime Koma-specific
 
 - Strings: always `AMR` + `i18n-ank/…/base/`. See i18n table above.
-- Anikku code/DI: search `// ANK` (e.g. `ANKDomainModule`, `HideCategory`).
+- Anime Koma code/DI: search `// ANK` (e.g. `ANKDomainModule`, `HideCategory`).
 - Prefs: `eu.kanade.domain.*.service.*Preferences`.
-- Fork markers to preserve: `// KMK`, `// AY`, `// SY`, `// EXH` (legacy — E-Hentai; prefer `// ANK` for new Anikku-only code).
+- Fork markers to preserve: `// KMK`, `// AY`, `// SY`, `// EXH` (legacy — E-Hentai; prefer `// ANK` for new Anime Koma-only code).
 
-**New Anikku feature workflow:**
+**New Anime Koma feature workflow:**
 1. Domain interactor in `domain/…/interactor/MyFeature.kt`
 2. Register: `addFactory { MyFeature(get()) }` in `DomainModule.kt`
 3. `ScreenModel` + `Screen` under `app/…/ui/`
@@ -134,9 +134,9 @@ Use `assembleDebug` for local verification; `assemblePreview` for CI-equivalent 
 
 ## Conventions
 
-- **Logging** – `xLogE()` / `xLog()` from `exh.log` for Anikku code; `logcat { }` from `tachiyomi.core.common.util.system` for Mihon code.
+- **Logging** – `xLogE()` / `xLog()` from `exh.log` for Anime Koma code; `logcat { }` from `tachiyomi.core.common.util.system` for Mihon code.
 - **Formatting** – Spotless + ktlint. Always run `spotlessApply` then `spotlessCheck`.
-- **Fork edits** – New Anikku features inside `// ANK` islands; keep upstream `// SY` / `// EXH` blocks intact when merging.
+- **Fork edits** – New Anime Koma features inside `// ANK` islands; keep upstream `// SY` / `// EXH` blocks intact when merging.
 
 ---
 

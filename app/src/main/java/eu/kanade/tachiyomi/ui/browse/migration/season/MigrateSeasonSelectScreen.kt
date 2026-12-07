@@ -7,7 +7,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalUriHandler
 import cafe.adriel.voyager.core.model.rememberScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
@@ -20,11 +19,9 @@ import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import mihon.feature.migration.dialog.SelectAnimeDialog
 import mihon.feature.migration.list.MigrationListScreen
 import mihon.presentation.core.util.collectAsLazyPagingItems
-import tachiyomi.core.common.Constants
 import tachiyomi.domain.anime.model.Anime
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.screens.LoadingScreen
-import tachiyomi.source.local.LocalSource
 import eu.kanade.tachiyomi.ui.manga.MangaScreen as AnimeScreen
 import mihon.feature.migration.dialog.MigrateMangaDialog as MigrateAnimeDialog
 
@@ -40,7 +37,6 @@ data class MigrateSeasonSelectScreen(
             return
         }
 
-        val uriHandler = LocalUriHandler.current
         val navigator = LocalNavigator.currentOrThrow
 
         val screenModel = rememberScreenModel { MigrateSeasonSelectScreenModel(anime) }
@@ -82,8 +78,8 @@ data class MigrateSeasonSelectScreen(
                         ),
                     )
                 },
-                onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
-                onLocalSourceHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) },
+                onHelpClick = null,
+                onLocalSourceHelpClick = null,
                 onMangaClick = openDialog,
                 onMangaLongClick = { navigator.push(AnimeScreen(it.id, true)) },
                 // KMK -->

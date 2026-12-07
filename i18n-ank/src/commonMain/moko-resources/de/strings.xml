@@ -25,9 +25,9 @@
     <string name="channel_new_episodes">Episoden-Updates</string>
     <string name="pref_category_connections">Verbindungen</string>
     <string name="pref_connections_summary">Discord, mehr wird noch kommen..</string>
-    <string name="connections_info">Spezielle Dienste, die einzigartig für Anikku sind und die Art und Weise verbessern, wie Sie die App verwenden</string>
+    <string name="connections_info">Spezielle Dienste, die einzigartig für Anime Koma sind und die Art und Weise verbessern, wie Sie die App verwenden</string>
     <string name="connections_discord">Discord</string>
-    <string name="connections_discord_info">Dieser Discord-Service funktioniert durch Tokenprotokollierung. Verwende auf eigene Gefahr. Dein Token wird lokal gespeichert und Anikku teilt es nirgendwo sonst</string>
+    <string name="connections_discord_info">Dieser Discord-Service funktioniert durch Tokenprotokollierung. Verwende auf eigene Gefahr. Dein Token wird lokal gespeichert und Anime Koma teilt es nirgendwo sonst</string>
     <string name="show_chapters_titles_title">Titel der Folgen anzeigen</string>
     <string name="show_chapters_titles_subtitle">Zeige den Titel der Episode, die du ansiehst</string>
     <string name="discord_accounts">Discord-Konten</string>
@@ -231,7 +231,7 @@
     <string name="download_merged_anime_entry">Downloads neuer Episoden ein-/ausschalten</string>
     <string name="download_merged_anime_entry_desc">Dies deaktiviert oder aktiviert Episoden-Downloads für diesen zusammengeführten Eintrag</string>
     <string name="discord_download_button_anime">Auf %s ansehen</string>
-    <string name="discord_app_description_anime">Anikku - eine App zum Ansehen von Anime</string>
+    <string name="discord_app_description_anime">Anime Koma - eine App zum Ansehen von Anime</string>
     <string name="show_episodes_titles_title">Episodentitel anzeigen</string>
     <string name="show_episodes_titles_subtitle">Zeige den Titel der Episode, die du schaust</string>
     <string name="pref_discord_show_progress_summary_episode">Aktuellen Episodenfortschritt anzeigen</string>

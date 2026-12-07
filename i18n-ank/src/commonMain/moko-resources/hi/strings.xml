@@ -155,7 +155,7 @@
     <string name="pref_top_align_cover_summary_anime">एनीमे जानकारी के साथ कवर को शीर्ष पर संरेखित करके दिखाएं</string>
     <string name="pref_anime_info">एनीमे जानकारी</string>
     <string name="discord_download_button_anime">%s पर देखें</string>
-    <string name="discord_app_description_anime">Anikku - एक एनीमे देखने वाला ऐप</string>
+    <string name="discord_app_description_anime">Anime Koma - एक एनीमे देखने वाला ऐप</string>
     <string name="show_episodes_titles_title">एपिसोड के शीर्षक दिखाएं</string>
     <string name="show_episodes_titles_subtitle">आप जो एपिसोड देख रहे हैं उसका शीर्षक दिखाएं</string>
     <string name="video">वीडियो</string>

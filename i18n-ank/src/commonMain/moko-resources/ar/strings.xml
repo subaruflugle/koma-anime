@@ -230,7 +230,7 @@
     <string name="download_merged_anime_entry">تبديل تنزيلات الحلقات الجديدة</string>
     <string name="download_merged_anime_entry_desc">سيؤدي تبديل هذا إلى تعطيل أو تمكين \nتنزيلات الحلقات لهذا الإدخال المدمج</string>
     <string name="pref_anime_info">معلومات الأنمي</string>
-    <string name="discord_app_description_anime">Anikku - تطبيق لمشاهدة الأنمي</string>
+    <string name="discord_app_description_anime">Anime Koma - تطبيق لمشاهدة الأنمي</string>
     <string name="show_episodes_titles_title">عرض عناوين الحلقات</string>
     <string name="show_episodes_titles_subtitle">عرض عنوان الحلقة التي تشاهدها</string>
     <string name="pref_discord_show_progress_summary_episode">عرض تقدم الحلقة الحالية</string>
