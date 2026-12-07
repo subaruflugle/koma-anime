@@ -35,9 +35,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          ls -la app/build/outputs/apk/debug/
-          gh release create "build-${{ github.run_number }}" app/build/outputs/apk/debug/*.apk \
+          D=app/build/outputs/apk/debug
+          ls -la $D
+          gh release create "build-${{ github.run_number }}" \
+            "$D/app-armeabi-v7a-debug.apk#AnimeKoma-32bit.apk" \
+            "$D/app-arm64-v8a-debug.apk#AnimeKoma-64bit.apk" \
+            "$D/app-universal-debug.apk#AnimeKoma-32and64bit.apk" \
             --target "${{ github.sha }}" \
             --prerelease \
             --title "Anime Koma build ${{ github.run_number }}" \
-            --notes "Debug builds of Anime Koma (anime.koma.dev). 32-bit phones: use the armeabi-v7a file. Most newer phones: arm64-v8a. Not sure: universal."
+            --notes "Debug builds of Anime Koma (anime.koma.dev): 32-bit only, 64-bit only, and one file for both."
