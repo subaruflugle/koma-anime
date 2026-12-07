@@ -5,6 +5,9 @@ on:
     branches: ["**"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +30,15 @@ jobs:
           name: AnimeKoma-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          cp "$APK" AnimeKoma.apk
+          gh release create "build-${{ github.run_number }}" AnimeKoma.apk \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "Anime Koma build ${{ github.run_number }}" \
+            --notes "Debug build of Anime Koma (anime.koma.dev)."
