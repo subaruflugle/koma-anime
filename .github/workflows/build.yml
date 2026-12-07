@@ -3,6 +3,8 @@ name: Build APK
 on:
   push:
     branches: ["**"]
+    paths-ignore:
+      - ".github/workflows/probe.yml"
   workflow_dispatch:
 
 jobs:
