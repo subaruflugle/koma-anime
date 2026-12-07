@@ -19,6 +19,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      - name: Check JitPack dependency
+        continue-on-error: true
+        run: |
+          B=https://jitpack.io/com/github/arkon/FlexibleAdapter
+          curl -s -o /dev/null -w "pom: %{http_code}\n" -L $B/flexible-adapter/c8013533/flexible-adapter-c8013533.pom
+          curl -s -L $B/c8013533/build.log | tail -25
+
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
 
