@@ -25,9 +25,9 @@
     <string name="channel_new_episodes">剧集更新</string>
     <string name="pref_category_connections">连接</string>
     <string name="pref_connections_summary">Discord，更多即将到来。</string>
-    <string name="connections_info">Anikku 独特的特殊服务并增强您使用应用程序的方式</string>
+    <string name="connections_info">Anime Koma 独特的特殊服务并增强您使用应用程序的方式</string>
     <string name="connections_discord">Discord</string>
-    <string name="connections_discord_info">这个Discord服务通过令牌记录来运行。请自行承担风险。您的令牌是本地存储的，Anikku 不在任何其他地方共享。</string>
+    <string name="connections_discord_info">这个Discord服务通过令牌记录来运行。请自行承担风险。您的令牌是本地存储的，Anime Koma 不在任何其他地方共享。</string>
     <string name="show_chapters_titles_title">显示剧集标题</string>
     <string name="show_chapters_titles_subtitle">显示您观看的剧集的标题</string>
     <string name="discord_accounts">Discord 账户</string>
@@ -227,7 +227,7 @@
     <string name="download_merged_anime_entry_desc">切换此选项将禁用或启用此合并作品的剧集下载</string>
     <string name="pref_anime_info">动画信息</string>
     <string name="discord_download_button_anime">在 %s 上观看</string>
-    <string name="discord_app_description_anime">Anikku - 一款能观看动画的应用</string>
+    <string name="discord_app_description_anime">Anime Koma - 一款能观看动画的应用</string>
     <string name="show_episodes_titles_title">显示剧集标题</string>
     <string name="show_episodes_titles_subtitle">显示您正在观看的剧集标题</string>
     <string name="pref_discord_show_progress_summary_episode">显示当前剧集进度</string>

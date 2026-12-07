@@ -25,9 +25,9 @@
     <string name="channel_new_episodes">Actualizaciones del episodio</string>
     <string name="pref_category_connections">Conexiones</string>
     <string name="pref_connections_summary">Discord, más por venir..</string>
-    <string name="connections_info">Servicios especiales que son únicos en Anikku y mejoran la forma en que utiliza la aplicación</string>
+    <string name="connections_info">Servicios especiales que son únicos en Anime Koma y mejoran la forma en que utiliza la aplicación</string>
     <string name="connections_discord">Discordia</string>
-    <string name="connections_discord_info">Este Servicio de Discord funciona a través del registro de token. Úsalo bajo tu propio riesgo. Tu token se almacena localmente y Anikku no lo comparte en ningún otro lugar</string>
+    <string name="connections_discord_info">Este Servicio de Discord funciona a través del registro de token. Úsalo bajo tu propio riesgo. Tu token se almacena localmente y Anime Koma no lo comparte en ningún otro lugar</string>
     <string name="show_chapters_titles_title">Mostrar títulos de episodios</string>
     <string name="show_chapters_titles_subtitle">Muestra el título del episodio que estás viendo</string>
     <string name="discord_accounts">Cuentas de Discord</string>
@@ -226,7 +226,7 @@
     <string name="download_merged_anime_entry_desc">Al alternar esta opción, se habilitará o deshabilitará la descarga de episodios para esta entrada combinada</string>
     <string name="pref_anime_info">Información del anime</string>
     <string name="discord_download_button_anime">Ver en %s</string>
-    <string name="discord_app_description_anime">Anikku - una aplicación para ver anime</string>
+    <string name="discord_app_description_anime">Anime Koma - una aplicación para ver anime</string>
     <string name="show_episodes_titles_title">Mostrar títulos de los episodios</string>
     <string name="show_episodes_titles_subtitle">Mostrar el título del episodio que se está viendo</string>
     <string name="pref_discord_show_progress_summary_episode">Mostrar el progreso actual del episodio</string>

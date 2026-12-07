@@ -3,29 +3,21 @@
 package eu.kanade.presentation.more.settings.screen.browse.components
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Help
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import eu.kanade.presentation.category.components.CategoryFloatingActionButton
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.screen.browse.RepoScreenState
-import eu.kanade.tachiyomi.util.system.openInBrowser
 import kotlinx.collections.immutable.persistentSetOf
-import mihon.domain.extensionrepo.interactor.CreateExtensionRepo.Companion.ANIKKU_SIGNATURE
-import mihon.domain.extensionrepo.interactor.CreateExtensionRepo.Companion.REPO_HELP
+import mihon.domain.extensionrepo.interactor.CreateExtensionRepo.Companion.KOMA_SIGNATURE
 import mihon.domain.extensionrepo.interactor.CreateExtensionRepo.Companion.REPO_SIGNATURE
 import mihon.domain.extensionrepo.model.ExtensionRepo
 import tachiyomi.i18n.MR
@@ -74,22 +66,9 @@ fun ExtensionReposScreen(
         },
     ) { paddingValues ->
         if (state.isEmpty) {
-            val context = LocalContext.current
             EmptyScreen(
                 MR.strings.information_empty_repos,
                 modifier = Modifier.padding(paddingValues),
-                // KMK -->
-                help = {
-                    TextButton(
-                        onClick = { context.openInBrowser(REPO_HELP) },
-                        modifier = Modifier.padding(top = MaterialTheme.padding.small),
-                    ) {
-                        Icon(imageVector = Icons.AutoMirrored.Outlined.Help, contentDescription = null)
-                        Spacer(modifier = Modifier.width(MaterialTheme.padding.extraSmall))
-                        Text(text = stringResource(MR.strings.label_help))
-                    }
-                },
-                // KMK <--
             )
             return@Scaffold
         }
@@ -116,7 +95,7 @@ fun ExtensionReposScreen(
 private fun ExtensionReposScreenPreview() {
     val state = RepoScreenState.Success(
         repos = persistentSetOf(
-            ExtensionRepo("https://repo", "Anikku", "", "", ANIKKU_SIGNATURE),
+            ExtensionRepo("https://repo", "Anime Koma", "", "", KOMA_SIGNATURE),
             ExtensionRepo("https://repo", "Repo", "", "", REPO_SIGNATURE),
             ExtensionRepo("https://repo", "Other", "", "", "key2"),
         ),

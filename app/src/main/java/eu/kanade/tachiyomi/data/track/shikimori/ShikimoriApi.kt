@@ -243,7 +243,7 @@ class ShikimoriApi(
         private const val OAUTH_URL = "$BASE_URL/oauth/token"
         private const val LOGIN_URL = "$BASE_URL/oauth/authorize"
 
-        private const val REDIRECT_URL = "anikku://shikimori-auth"
+        private const val REDIRECT_URL = "animekoma://shikimori-auth"
 
         private const val CLIENT_ID = "KEvIU428nCtbGJ96T_rSYbRW6qkRwN-z95AJu9MyHd8"
         private const val CLIENT_SECRET = "buKNsI8mRGS_KReIn_FrTstkrx0fn48ls_b19GAxe6I"

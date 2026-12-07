@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Anikku** is an Android anime/movie watcher app (min SDK 26, target SDK 36, JVM 17 / Kotlin). It's based on Aniyomi with additional features from Mihon, TachiyomiSY, and Komikku (manga fork). The app includes:
+**Anime Koma** is an Android anime/movie watcher app (min SDK 26, target SDK 36, JVM 17 / Kotlin). It's based on Aniyomi with additional features from Mihon, TachiyomiSY, and Komikku (manga fork). The app includes:
 - Anime discovery and playback with configurable mpv-android player
 - Local downloading and offline viewing
 - Multiple tracker support (MyAnimeList, AniList, Kitsu, Simkl, Shikimori, Bangumi)
@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Library management with categories, tagging, and filtering
 - Multi-source browsing and feed tabs
 
-**Application ID**: `app.anikku` (debug variant: `app.anikku.dev`)
+**Application ID**: `anime.koma.dev`
 
 ---
 
@@ -67,7 +67,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Code Marking Convention
 
-All Anikku-specific additions or modifications **must** be surrounded with comment markers:
+All Anime Koma-specific additions or modifications **must** be surrounded with comment markers:
 
 ```kotlin
 // ANK -->
@@ -75,13 +75,13 @@ All Anikku-specific additions or modifications **must** be surrounded with comme
 // ANK <--
 ```
 
-This is how Anikku-specific changes are tracked relative to the upstream Aniyomi fork. Always apply these markers to any changes you make.
+This is how Anime Koma-specific changes are tracked relative to the upstream Aniyomi fork. Always apply these markers to any changes you make.
 
 All fork markers used in this codebase:
 
 | Marker | Origin | Notes |
 |--------|--------|-------|
-| `// ANK` | Anikku-specific | Use for all new Anikku code |
+| `// ANK` | Anime Koma-specific | Use for all new Anime Koma code |
 | `// SY` | TachiyomiSY | Keep intact during upstream merges |
 | `// KMK` | Komikku | Keep intact during upstream merges |
 | `// AY` | Aniyomi | Keep intact during upstream merges |
@@ -105,7 +105,7 @@ Multi-module layered architecture (22 modules) with MVVM + MVI patterns.
 | `core-metadata/` | Comic-info metadata parsing |
 | `source-api/` | Extension `Source` interface + local source |
 | `presentation-core/` | Shared Compose components |
-| `i18n-ank/` | **Anikku-specific strings** → `AMR` resource class |
+| `i18n-ank/` | **Anime Koma-specific strings** → `AMR` resource class |
 | `i18n/` | Mihon strings → `MR` (frozen upstream) |
 | `i18n-sy/` | TachiyomiSY strings → `SYMR` (frozen upstream) |
 | `i18n-aniyomi/` | Aniyomi strings → `AYMR` (frozen upstream) |
@@ -149,11 +149,11 @@ Multi-module layered architecture (22 modules) with MVVM + MVI patterns.
 
 ## Internationalization (Strings)
 
-**Critical rule**: Never add Anikku strings to non-`i18n-ank/` modules. Weblate manages translations; never edit non-base locale files.
+**Critical rule**: Never add Anime Koma strings to non-`i18n-ank/` modules. Weblate manages translations; never edit non-base locale files.
 
 | String Type | Module | Resource Class | Base Folder |
 |------------|--------|----------------|-------------|
-| **Anikku-only** | `i18n-ank/` | **`AMR`** | `i18n-ank/src/commonMain/moko-resources/base/` |
+| **Anime Koma-only** | `i18n-ank/` | **`AMR`** | `i18n-ank/src/commonMain/moko-resources/base/` |
 | Mihon (frozen) | `i18n/` | `MR` | `i18n/src/commonMain/moko-resources/base/` |
 | SY (frozen) | `i18n-sy/` | `SYMR` | `i18n-sy/src/commonMain/moko-resources/base/` |
 | Aniyomi (frozen) | `i18n-aniyomi/` | `AYMR` | `i18n-aniyomi/src/commonMain/moko-resources/base/` |
@@ -204,12 +204,12 @@ Schema changes in SQLDelight:
 
 ### Logging
 
-- **Anikku code**: `xLogE()` / `xLog()` from `exh.log`
+- **Anime Koma code**: `xLogE()` / `xLog()` from `exh.log`
 - **Mihon code**: `logcat { }` from `tachiyomi.core.common.util.system`
 
 ---
 
-## Adding New Anikku Features
+## Adding New Anime Koma Features
 
 1. **Create domain interactor**: `domain/src/main/java/tachiyomi/domain/*/interactor/MyFeature.kt`
 2. **Register DI**: Add `addFactory { MyFeature(get()) }` in `DomainModule.kt`
@@ -264,7 +264,7 @@ Never skip `spotlessCheck`; if it fails, run `spotlessApply` and retry.
 - **Branch naming**: Use `<type>/<short-description>` (e.g., `feat/anime-recommendations`)
 - **Commits**: OK on feature branches; **never commit/push to `master` or `main` unless explicitly asked**
 - **Before push**: Confirm current branch is not `master`/`main` (`git branch --show-current`)
-- **Code markers**: New Anikku-specific code inside `// ANK` blocks; preserve upstream `// SY`, `// KMK`, `// AY` during merges
+- **Code markers**: New Anime Koma-specific code inside `// ANK` blocks; preserve upstream `// SY`, `// KMK`, `// AY` during merges
 
 ---
 
@@ -320,7 +320,7 @@ This codebase merges features from multiple sources:
 - **TachiyomiSY** (upstream): Recommendations, metadata editing, advanced features
 - **Komikku** (fork peer): Advanced library features, UI patterns
 
-**Merge strategy**: Keep fork markers intact; preserve upstream `// SY`, `// KMK`, `// AY` blocks when rebasing or cherry-picking. New Anikku-specific code uses `// ANK` markers.
+**Merge strategy**: Keep fork markers intact; preserve upstream `// SY`, `// KMK`, `// AY` blocks when rebasing or cherry-picking. New Anime Koma-specific code uses `// ANK` markers.
 
 ---
 
@@ -332,4 +332,4 @@ This codebase merges features from multiple sources:
 
 **SQLDelight errors**: See [Database Migrations](#database-migrations) — run `./gradlew :data:generateSqlDelightInterface` after schema changes.
 
-**i18n mistakes**: Anikku strings must use `AMR` + `i18n-ank/…/base/`. Non-base locales are Weblate-managed.
+**i18n mistakes**: Anime Koma strings must use `AMR` + `i18n-ank/…/base/`. Non-base locales are Weblate-managed.

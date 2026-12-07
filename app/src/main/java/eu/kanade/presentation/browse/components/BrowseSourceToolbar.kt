@@ -84,14 +84,7 @@ fun BrowseSourceToolbar(
                             ),
                         )
                         // KMK <--
-                        if (isLocalSource) {
-                            add(
-                                AppBar.OverflowAction(
-                                    title = stringResource(MR.strings.label_help),
-                                    onClick = onHelpClick,
-                                ),
-                            )
-                        } else {
+                        if (!isLocalSource) {
                             add(
                                 AppBar.OverflowAction(
                                     title = stringResource(MR.strings.action_web_view),

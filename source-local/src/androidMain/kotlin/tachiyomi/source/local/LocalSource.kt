@@ -412,7 +412,6 @@ class LocalSource(
 
     companion object {
         const val ID = 0L
-        const val HELP_URL = "https://anikku-app.github.io/docs/guides/local-anime-source"
 
         // AY -->
         private val dateFormat by lazy { SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault()) }

@@ -12,7 +12,7 @@ class BaselineProfileGenerator {
 
     @Test
     fun generate() = baselineProfileRule.collect(
-        packageName = "app.anikku.benchmark",
+        packageName = "anime.koma.dev",
         profileBlock = {
             pressHome()
             startActivityAndWait()

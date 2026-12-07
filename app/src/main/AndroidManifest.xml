@@ -84,7 +84,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data android:scheme="aniyomi" />
-                <data android:scheme="anikku" />
+                <data android:scheme="animekoma" />
                 <data android:host="add-repo" />
             </intent-filter>
 
@@ -128,86 +128,6 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:banner="@mipmap/ic_banner"
-            android:label="@string/app_name"
-            android:targetActivity=".ui.main.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".ui.main.MainActivityAnikun1"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_anikun_1"
-            android:banner="@mipmap/ic_banner_anikun_1"
-            android:label="@string/app_name"
-            android:targetActivity=".ui.main.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".ui.main.MainActivityAnikun2"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_anikun_2"
-            android:banner="@mipmap/ic_banner_anikun_2"
-            android:label="@string/app_name"
-            android:targetActivity=".ui.main.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".ui.main.MainActivityAnikun3"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_anikun_3"
-            android:banner="@mipmap/ic_banner_anikun_3"
-            android:label="@string/app_name"
-            android:targetActivity=".ui.main.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".ui.main.MainActivityOnigiri1"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_onigiri_1"
-            android:banner="@mipmap/ic_banner_onigiri"
-            android:label="@string/app_name"
-            android:targetActivity=".ui.main.MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".ui.main.MainActivityOnigiri2"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_onigiri_2"
-            android:banner="@mipmap/ic_banner_onigiri"
             android:label="@string/app_name"
             android:targetActivity=".ui.main.MainActivity">
 
@@ -307,7 +227,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="anikku" />
+                <data android:scheme="animekoma" />
 
                 <data android:host="anilist-auth" />
                 <data android:host="bangumi-auth" />

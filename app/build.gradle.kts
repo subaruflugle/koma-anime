@@ -26,7 +26,7 @@ android {
     namespace = "eu.kanade.tachiyomi"
 
     defaultConfig {
-        applicationId = "app.anikku"
+        applicationId = "anime.koma.dev"
 
         versionCode = 8
         versionName = "0.2.0"
@@ -42,7 +42,6 @@ android {
 
     buildTypes {
         val debug by getting {
-            applicationIdSuffix = ".dev"
             versionNameSuffix = "-${getCommitCount()}"
             isPseudoLocalesEnabled = true
         }
@@ -59,8 +58,6 @@ android {
 
         create("releaseTest") {
             initWith(release)
-
-            applicationIdSuffix = ".rt"
             isMinifyEnabled = false
             //noinspection NotShrinkingResources
             isShrinkResources = false
@@ -70,14 +67,10 @@ android {
         create("foss") {
             initWith(release)
 
-            applicationIdSuffix = ".foss"
-
             matchingFallbacks.addAll(commonMatchingFallbacks)
         }
         create("preview") {
             initWith(release)
-
-            applicationIdSuffix = ".beta"
 
             versionNameSuffix = debug.versionNameSuffix
             signingConfig = debug.signingConfig
@@ -92,7 +85,6 @@ android {
             isDebuggable = false
             isProfileable = true
             versionNameSuffix = "${debug.versionNameSuffix}-benchmark"
-            applicationIdSuffix = ".benchmark"
 
             signingConfig = debug.signingConfig
 
@@ -110,7 +102,7 @@ android {
             isEnable = true
             isUniversalApk = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            include("armeabi-v7a", "arm64-v8a")
         }
     }
 
