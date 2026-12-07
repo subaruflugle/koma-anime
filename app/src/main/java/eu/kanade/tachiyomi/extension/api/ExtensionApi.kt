@@ -139,6 +139,9 @@ internal class ExtensionApi {
                 val libVersion = it.extractLibVersion()
                 libVersion >= ExtensionLoader.LIB_VERSION_MIN && libVersion <= ExtensionLoader.LIB_VERSION_MAX
             }
+            // ANK -->
+            .filter { it.nsfw != 1 }
+            // ANK <--
             .map {
                 Extension.Available(
                     name = it.name.substringAfter("Aniyomi: "),

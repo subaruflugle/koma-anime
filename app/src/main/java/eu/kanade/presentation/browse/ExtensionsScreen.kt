@@ -406,7 +406,6 @@ private fun ExtensionItemContent(
                 val warning = when {
                     extension is Extension.Untrusted -> MR.strings.ext_untrusted
                     extension is Extension.Installed && extension.isObsolete -> MR.strings.ext_obsolete
-                    extension.isNsfw -> MR.strings.ext_nsfw_short
                     else -> null
                 }
                 if (warning != null) {
@@ -598,7 +597,7 @@ private fun ExtensionItemContentPreview() {
         lang = "en",
         versionCode = 1,
         libVersion = 1.0,
-        isNsfw = true,
+        isNsfw = false,
         isTorrent = true,
         signatureHash = "900000",
         repoName = "Repository",
@@ -614,7 +613,7 @@ private fun ExtensionItemContentPreview() {
         lang = "en",
         versionCode = 1,
         libVersion = 1.0,
-        isNsfw = true,
+        isNsfw = false,
         isTorrent = false,
         signatureHash = "900000",
         repoName = "Repository",
@@ -633,7 +632,7 @@ private fun ExtensionItemContentPreview() {
         lang = "en",
         versionCode = 1,
         libVersion = 1.0,
-        isNsfw = true,
+        isNsfw = false,
         signatureHash = "900000",
         repoName = "Repository",
     )

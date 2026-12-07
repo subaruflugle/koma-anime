@@ -14,9 +14,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import eu.kanade.domain.source.model.installedExtension
 import eu.kanade.tachiyomi.util.system.LocaleHelper
 import tachiyomi.domain.source.model.Source
-import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
-import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.icons.FlagEmoji
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 
@@ -83,17 +81,6 @@ private val defaultContent: @Composable RowScope.(
                 Text(
                     text = /* KMK --> */ FlagEmoji.getEmojiLangFlag(lang) + " " + /* KMK <-- */
                         sourceLangString,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
-            // KMK -->
-            if (source.installedExtension?.isNsfw == true) {
-                Text(
-                    text = stringResource(MR.strings.ext_nsfw_short).uppercase(),
-                    color = MaterialTheme.colorScheme.error,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodySmall,

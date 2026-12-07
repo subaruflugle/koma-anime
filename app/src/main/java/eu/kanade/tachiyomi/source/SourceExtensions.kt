@@ -98,15 +98,6 @@ fun Source.isIncognitoModeEnabled(incognitoExtensions: Set<String>? = null): Boo
 }
 // KMK <--
 
-// AM (DISCORD) -->
-fun Source?.isNsfw(): Boolean {
-    if (this == null || this.isLocalOrStub()) return false
-    val sourceUsed = Injekt.get<ExtensionManager>().installedExtensionsFlow.value
-        .find { ext -> ext.sources.any { it.id == this.id } }!!
-    return sourceUsed.isNsfw
-}
-// <-- AM (DISCORD)
-
 // (TORRENT) -->
 fun Source?.isSourceForTorrents(): Boolean {
     if (this == null || this.isLocalOrStub() || this is MergedSource) return false

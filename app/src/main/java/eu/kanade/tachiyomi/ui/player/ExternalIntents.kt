@@ -21,7 +21,6 @@ import eu.kanade.tachiyomi.data.connections.discord.PlayerData
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.isNsfw
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.player.loader.EpisodeLoader
 import eu.kanade.tachiyomi.ui.player.loader.HosterLoader
@@ -99,7 +98,7 @@ class ExternalIntents {
             DiscordRPCService.setPlayerActivity(
                 context = context,
                 playerData = PlayerData(
-                    incognitoMode = source.isNsfw() || basePreferences.incognitoMode().get(),
+                    incognitoMode = basePreferences.incognitoMode().get(),
                     animeId = anime.id,
                     // AM (CU)>
                     animeTitle = anime.ogTitle,

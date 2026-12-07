@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://anikku-app.github.io">
-    <img src="./.github/assets/icon.png" alt="anikku logo" title="anikku logo" width="80"/>
+    <img src="./.github/assets/icon.png" alt="AnimeKoma logo" title="AnimeKoma logo" width="80"/>
 </a>
 
-# Anikku [App](#)
+# AnimeKoma [App](#)
 
 ### Full-featured player, based on Aniyomi.
 Discover and watch anime, cartoons, series, and more – easier than ever on your Android device.

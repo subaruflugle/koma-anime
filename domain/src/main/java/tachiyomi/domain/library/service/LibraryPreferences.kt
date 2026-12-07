@@ -117,13 +117,6 @@ class LibraryPreferences(
         TriState.DISABLED,
     )
 
-    // SY -->
-    fun filterLewd() = preferenceStore.getEnum(
-        "pref_filter_library_lewd_v2",
-        TriState.DISABLED,
-    )
-    // SY <--
-
     // KMK -->
     fun filterCategories() = preferenceStore.getBoolean(
         "pref_filter_library_categories",

@@ -13,8 +13,6 @@ class GetExtensionsByType(
 ) {
 
     fun subscribe(): Flow<Extensions> {
-        val showNsfwSources = preferences.showNsfwSource().get()
-
         return combine(
             preferences.enabledLanguages().changes(),
             extensionManager.installedExtensionsFlow,
@@ -22,7 +20,7 @@ class GetExtensionsByType(
             extensionManager.availableExtensionsFlow,
         ) { enabledLanguages, _installed, _untrusted, _available ->
             val (updates, installed) = _installed
-                .filter { (showNsfwSources || !it.isNsfw) }
+                .filter { !it.isNsfw }
                 .sortedWith(
                     compareBy<Extension.Installed> {
                         !it.isObsolete
@@ -47,7 +45,7 @@ class GetExtensionsByType(
                                 // KMK <--
                                 it.pkgName == extension.pkgName
                         } &&
-                        (showNsfwSources || !extension.isNsfw)
+                        !extension.isNsfw
                 }
                 .flatMap { ext ->
                     if (ext.sources.isEmpty()) {

@@ -50,10 +50,6 @@ internal object ExtensionLoader {
     private val getExtensionRepo: GetExtensionRepo by injectLazy()
     // KMK <--
 
-    private val loadNsfwSource by lazy {
-        preferences.showNsfwSource().get()
-    }
-
     private const val EXTENSION_FEATURE = "tachiyomi.animeextension"
     private const val METADATA_SOURCE_CLASS = "tachiyomi.animeextension.class"
     private const val METADATA_SOURCE_FACTORY = "tachiyomi.animeextension.factory"
@@ -304,7 +300,10 @@ internal object ExtensionLoader {
         }
 
         val isNsfw = appInfo.metaData.getInt(METADATA_NSFW) == 1
-        if (!loadNsfwSource && isNsfw) {
+        // ANK -->
+        // 18+ extensions are never loaded
+        if (isNsfw) {
+            // ANK <--
             logcat(LogPriority.WARN) { "NSFW extension $pkgName not allowed" }
             return LoadResult.Error
         }

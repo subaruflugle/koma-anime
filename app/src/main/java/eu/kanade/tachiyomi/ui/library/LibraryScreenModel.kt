@@ -43,7 +43,6 @@ import exh.search.SearchEngine
 import exh.search.Text
 import exh.source.MERGED_SOURCE_ID
 import exh.util.cancellable
-import exh.util.isLewd
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.PersistentList
@@ -318,9 +317,6 @@ class LibraryScreenModel(
                 prefs.filterBookmarked,
                 prefs.filterCompleted,
                 prefs.filterIntervalCustom,
-                // SY -->
-                prefs.filterLewd,
-                // SY <--
                 *trackFilters.values.toTypedArray(),
             )
                 .fastAny { it != TriState.DISABLED } ||
@@ -404,10 +400,6 @@ class LibraryScreenModel(
         val includedTracks = trackingFilter.mapNotNull { if (it.value == TriState.ENABLED_IS) it.key else null }
         val trackFiltersIsIgnored = includedTracks.isEmpty() && excludedTracks.isEmpty()
 
-        // SY -->
-        val filterLewd = preferences.filterLewd
-        // SY <--
-
         // KMK -->
         // Pre-compute track mappings for better performance
         val mangaTrackIds = if (!isNotLoggedInAnyTrack && !trackFiltersIsIgnored) {
@@ -458,12 +450,6 @@ class LibraryScreenModel(
             }
         }
 
-        // SY -->
-        val filterFnLewd: (LibraryItem) -> Boolean = {
-            applyFilter(filterLewd) { it.libraryManga.manga.isLewd() }
-        }
-        // SY <--
-
         val filterFnTracking: (LibraryItem) -> Boolean = tracking@{ item ->
             if (isNotLoggedInAnyTrack || trackFiltersIsIgnored) return@tracking true
 
@@ -507,7 +493,6 @@ class LibraryScreenModel(
                 filterFnIntervalCustom(it) &&
                 filterFnTracking(it) &&
                 // SY -->
-                filterFnLewd(it) &&
                 // SY <--
                 // KMK -->
                 filterFnCategories(it)
@@ -722,9 +707,6 @@ class LibraryScreenModel(
             libraryPreferences.filterBookmarked().changes(),
             libraryPreferences.filterCompleted().changes(),
             libraryPreferences.filterIntervalCustom().changes(),
-            // SY -->
-            libraryPreferences.filterLewd().changes(),
-            // SY <--
             // KMK -->
             libraryPreferences.sourceBadge().changes(),
             libraryPreferences.useLangIcon().changes(),
@@ -744,13 +726,10 @@ class LibraryScreenModel(
                 filterBookmarked = it[9] as TriState,
                 filterCompleted = it[10] as TriState,
                 filterIntervalCustom = it[11] as TriState,
-                // SY -->
-                filterLewd = it[12] as TriState,
-                // SY <--
                 // KMK -->
-                sourceBadge = it[13] as Boolean,
-                useLangIcon = it[14] as Boolean,
-                filterCategories = it[15] as Boolean,
+                sourceBadge = it[12] as Boolean,
+                useLangIcon = it[13] as Boolean,
+                filterCategories = it[14] as Boolean,
                 // KMK <--
             )
         }
@@ -1529,9 +1508,6 @@ class LibraryScreenModel(
         val filterBookmarked: TriState,
         val filterCompleted: TriState,
         val filterIntervalCustom: TriState,
-        // SY -->
-        val filterLewd: TriState,
-        // SY <--
         // KMK -->
         val filterCategories: Boolean,
         // KMK <--
